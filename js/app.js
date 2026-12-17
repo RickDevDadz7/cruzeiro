@@ -539,7 +539,7 @@ document.addEventListener('click', async e => {
   }
   if (a === 'exemplo') { P = await example(); persist(); toast('Perfil de exemplo carregado: edite na entrevista'); render(); }
   if (a === 'export') exportProfile(P);
-  if (a === 'apagar' && confirm('Apagar seu perfil e marcações deste aparelho? Não dá para desfazer (exporte antes se quiser guardar).')) { clearProfile(); P = null; S = loadState(); toast('Dados apagados'); location.hash = '#painel'; render(); }
+  if (a === 'apagar' && (() => { try { return confirm('Apagar seu perfil e marcações deste aparelho? Não dá para desfazer (exporte antes se quiser guardar).'); } catch (e) { return true; } })()) { clearProfile(); P = null; S = loadState(); toast('Dados apagados'); location.hash = '#painel'; render(); }
   if (a === 'mais') { S.limit = (S.limit || 50) + 50; saveState(S); render(true); }
   if (a === 'abrirRota') { e.preventDefault(); const go = () => { const d = document.getElementById('rota-' + t.dataset.id); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }; if (location.hash !== '#rotas') { location.hash = '#rotas'; setTimeout(go, 150); } else go(); return; }
   if (a === 'cidadeAuto') { S.cityChosen = false; S.city = ''; persist(); render(true); return; }
