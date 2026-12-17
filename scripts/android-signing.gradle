@@ -1,0 +1,19 @@
+// Chave fixa do Cruzeiro (vem dos segredos do GitHub CRUZEIRO_KS_B64 e CRUZEIRO_KS_PASS):
+// assim cada APK novo instala por cima do anterior. Sem segredo, o Gradle usa a chave de teste.
+def ks = System.getenv("CRUZEIRO_KS")
+if (ks) {
+    android {
+        signingConfigs {
+            cruzeiro {
+                storeFile file(ks)
+                storePassword System.getenv("CRUZEIRO_KS_PASS")
+                keyAlias "cruzeiro"
+                keyPassword System.getenv("CRUZEIRO_KS_PASS")
+            }
+        }
+        buildTypes {
+            debug { signingConfig signingConfigs.cruzeiro }
+            release { signingConfig signingConfigs.cruzeiro }
+        }
+    }
+}

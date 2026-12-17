@@ -1,0 +1,191 @@
+{
+ "schema": "sources/1",
+ "sources": {
+  "abs-erp-lga": {
+   "name": "ABS — Regional population: Estimated Resident Population por LGA (30/06/2025)",
+   "url": "https://www.abs.gov.au/statistics/people/population/regional-population/latest-release",
+   "type": "oficial",
+   "license": "CC BY 4.0"
+  },
+  "abs-regional": {
+   "name": "ABS — Data by Region (LGA 2021), via ABS Data API",
+   "url": "https://www.abs.gov.au/about/data-services/data-by-region",
+   "type": "oficial",
+   "license": "CC BY 4.0"
+  },
+  "abs-census-g02": {
+   "name": "ABS — Censo 2021, General Community Profile G02 (medianas) por LGA",
+   "url": "https://www.abs.gov.au/census",
+   "type": "oficial",
+   "license": "CC BY 4.0"
+  },
+  "abs-census-g09": {
+   "name": "ABS — Censo 2021, G09 (país de nascimento) por LGA",
+   "url": "https://www.abs.gov.au/census",
+   "type": "oficial",
+   "license": "CC BY 4.0"
+  },
+  "wikidata": {
+   "name": "Wikidata (consulta SPARQL)",
+   "url": "https://query.wikidata.org/",
+   "type": "aberta",
+   "license": "CC0"
+  },
+  "cruzeiro": {
+   "name": "Cálculo do Cruzeiro (a partir das fontes listadas)",
+   "url": "",
+   "type": "cálculo",
+   "license": "—"
+  },
+  "voce": {
+   "name": "Valor informado por você",
+   "url": "",
+   "type": "usuário",
+   "license": "—"
+  },
+  "ecb-frankfurter": {
+   "name": "Câmbio de referência do BCE (via Frankfurter)",
+   "url": "https://frankfurter.dev/",
+   "type": "aberta",
+   "license": "dados do BCE"
+  },
+  "immi-462": {
+   "name": "Home Affairs — Work and Holiday visa (subclass 462), primeiro visto",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462/first-work-holiday-462",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "immi-whm-caps": {
+   "name": "Home Affairs — Status of country caps (Working Holiday Maker)",
+   "url": "https://immi.homeaffairs.gov.au/what-we-do/whm-program/status-of-country-caps",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "immi-462-specified": {
+   "name": "Home Affairs — Specified work (subclass 462)",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462/specified-462-work",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "immi-500": {
+   "name": "Home Affairs — Student visa (subclass 500)",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "immi-485": {
+   "name": "Home Affairs — Temporary Graduate visa (subclass 485)",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "immi-189": {
+   "name": "Home Affairs — Skilled Independent visa (subclass 189)",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "immi-points": {
+   "name": "Home Affairs — Points table (189/190/491)",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-nominated-190/points-table",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "immi-190": {
+   "name": "Home Affairs — Skilled Nominated visa (subclass 190)",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-nominated-190",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "immi-491": {
+   "name": "Home Affairs — Skilled Work Regional (Provisional) visa (subclass 491)",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-work-regional-provisional-491",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "immi-482": {
+   "name": "Home Affairs — Skills in Demand visa (subclass 482)",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-482",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "immi-820": {
+   "name": "Home Affairs — Partner visa (subclasses 820 e 801), dentro da Austrália",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/partner-onshore",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "immi-309": {
+   "name": "Home Affairs — Partner visa (subclasses 309 e 100), fora da Austrália",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/partner-offshore",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "immi-600": {
+   "name": "Home Affairs — Visitor visa (subclass 600)",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "immiaccount": {
+   "name": "ImmiAccount (pedido de visto online)",
+   "url": "https://online.immi.gov.au/",
+   "type": "oficial",
+   "license": "—"
+  },
+  "ato-resident": {
+   "name": "ATO — Tax rates: Australian residents",
+   "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "ato-whm": {
+   "name": "ATO — Tax rates: working holiday makers",
+   "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-working-holiday-makers",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "ato-super": {
+   "name": "ATO — Super guarantee",
+   "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "ato-medicare": {
+   "name": "ATO — Medicare levy exemption: not entitled to Medicare benefits",
+   "url": "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-exemption/not-entitled-to-medicare-benefits",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "fwc-awr": {
+   "name": "Fair Work Commission — Annual Wage Review 2025-26",
+   "url": "https://www.fwc.gov.au/hours-and-pay/minimum-wages/annual-wage-review",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "sa-rhca": {
+   "name": "Services Australia — Reciprocal Health Care Agreements",
+   "url": "https://www.servicesaustralia.gov.au/reciprocal-health-care-agreements",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "sa-mes": {
+   "name": "Services Australia — Medicare Entitlement Statement",
+   "url": "https://www.servicesaustralia.gov.au/who-can-get-medicare-entitlement-statement",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  },
+  "nsw-bond": {
+   "name": "NSW Government — Paying a rental bond",
+   "url": "https://www.nsw.gov.au/life-events/living-nsw/renting-a-property-nsw/starting-a-lease/paying-a-rental-bond",
+   "type": "oficial",
+   "license": "© State of NSW"
+  },
+  "au-embassy-br": {
+   "name": "Embaixada da Austrália no Brasil",
+   "url": "https://brazil.embassy.gov.au/",
+   "type": "oficial",
+   "license": "© Commonwealth of Australia"
+  }
+ }
+}

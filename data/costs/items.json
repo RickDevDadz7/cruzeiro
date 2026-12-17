@@ -1,0 +1,157 @@
+{
+ "schema": "cost-items/1",
+ "notes": "Itens do Montador de custos (AUD). 'ref' aponta para official.json; 'calc' é conta do motor; 'user' é valor seu.",
+ "phases": {
+  "antes": "Antes de ir (no Brasil)",
+  "chegada": "Ao chegar",
+  "mensal": "Todo mês na Austrália"
+ },
+ "items": [
+  {
+   "id": "visto",
+   "phase": "antes",
+   "label": "Taxa do visto",
+   "calc": "taxa_rota"
+  },
+  {
+   "id": "comprovacao",
+   "phase": "antes",
+   "label": "Dinheiro exigido pelo visto (para se manter no começo)",
+   "calc": "fundos_rota",
+   "kept": true,
+   "notes": "Não é gasto de uma vez: é o dinheiro que você leva para viver os primeiros meses. Mas precisa existir antes do pedido."
+  },
+  {
+   "id": "curso",
+   "phase": "antes",
+   "label": "Curso (12 meses de matrícula)",
+   "user": true,
+   "routes": [
+    "estudante500"
+   ],
+   "notes": "O visto exige provar o custo de 12 meses do curso. Pegue o valor na carta de oferta da escola."
+  },
+  {
+   "id": "exame_ingles",
+   "phase": "antes",
+   "label": "Teste de inglês (IELTS, PTE, TOEFL…)",
+   "user": true
+  },
+  {
+   "id": "skills",
+   "phase": "antes",
+   "label": "Skills assessment (avaliação da profissão)",
+   "user": true,
+   "routes": [
+    "skilled189",
+    "nominated190",
+    "regional491",
+    "sid482"
+   ]
+  },
+  {
+   "id": "documentos",
+   "phase": "antes",
+   "label": "Traduções, antecedentes e cópias",
+   "user": true
+  },
+  {
+   "id": "exames",
+   "phase": "antes",
+   "label": "Exames médicos e biometria (se pedidos)",
+   "user": true
+  },
+  {
+   "id": "seguro_saude_inicio",
+   "phase": "antes",
+   "label": "Seguro-saúde (OSHC/OVHC) pago adiantado",
+   "user": true,
+   "notes": "Brasileiro não tem Medicare. Estudante: OSHC obrigatório desde a chegada, normalmente pago pelo curso inteiro."
+  },
+  {
+   "id": "passagem",
+   "phase": "antes",
+   "label": "Passagem só de ida",
+   "user": true
+  },
+  {
+   "id": "passagem_volta",
+   "phase": "antes",
+   "label": "Dinheiro da passagem de volta",
+   "user": true,
+   "routes": [
+    "whm462",
+    "visitante600"
+   ],
+   "notes": "O Work and Holiday pede os AUD 5.000 MAIS o dinheiro para sair da Austrália."
+  },
+  {
+   "id": "bond",
+   "phase": "chegada",
+   "label": "Bond (caução do aluguel)",
+   "calc": "bond"
+  },
+  {
+   "id": "primeiro_aluguel",
+   "phase": "chegada",
+   "label": "Primeiro mês de aluguel",
+   "calc": "aluguel"
+  },
+  {
+   "id": "hostel",
+   "phase": "chegada",
+   "label": "Hostel ou Airbnb nas primeiras semanas",
+   "user": true
+  },
+  {
+   "id": "mobilia",
+   "phase": "chegada",
+   "label": "Coisas de casa",
+   "user": true
+  },
+  {
+   "id": "sim",
+   "phase": "chegada",
+   "label": "Chip de celular e primeiro mês",
+   "user": true
+  },
+  {
+   "id": "aluguel",
+   "phase": "mensal",
+   "label": "Aluguel (quarto compartilhado ou casa)",
+   "calc": "aluguel"
+  },
+  {
+   "id": "mercado",
+   "phase": "mensal",
+   "label": "Mercado e comida",
+   "user": true
+  },
+  {
+   "id": "transporte",
+   "phase": "mensal",
+   "label": "Transporte (Opal, Myki, go card…)",
+   "user": true
+  },
+  {
+   "id": "seguro_saude",
+   "phase": "mensal",
+   "label": "Seguro-saúde (se pago por mês)",
+   "user": true
+  },
+  {
+   "id": "celular",
+   "phase": "mensal",
+   "label": "Celular e internet",
+   "user": true
+  },
+  {
+   "id": "pet",
+   "phase": "antes",
+   "label": "Importação do animal (quarentena, exames, transporte)",
+   "user": true,
+   "if_profile": "pets",
+   "notes": "A Austrália tem uma das regras mais duras do mundo para animais. Ainda sem valores conferidos."
+  }
+ ]
+}

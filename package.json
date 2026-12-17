@@ -1,0 +1,24 @@
+{
+  "name": "cruzeiro",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cruzeiro — guia do sonho australiano (PWA + app Android com Capacitor). by Riktarov",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "base": "python3 scripts/build-base.py",
+    "www": "node scripts/build-www.mjs",
+    "android:sync": "npm run www && npx cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/browser": "^8.0.5",
+    "@capacitor/core": "^8.6.0",
+    "@capgo/capacitor-updater": "^8.54.3"
+  }
+}

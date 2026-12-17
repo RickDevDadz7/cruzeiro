@@ -1,0 +1,27 @@
+{
+ "app": "Cruzeiro",
+ "version": "0.1.0",
+ "data_version": "2026-12-17",
+ "updated": {
+  "cities_base": "2026-12-17",
+  "costs": "2026-12-17",
+  "visas": "2026-12-17",
+  "checklists": "2026-12-17"
+ },
+ "ttl_days_default": {
+  "fx": 1,
+  "costs": 90,
+  "official_rules": 90,
+  "cities": 180
+ },
+ "files": [
+  "data/sources.json",
+  "data/costs/official.json",
+  "data/costs/items.json",
+  "data/cities/detail.json",
+  "data/visas/routes.json",
+  "data/consulates/brazil.json",
+  "data/daily-life/checklists.json",
+  "data/work/impostos.json"
+ ]
+}

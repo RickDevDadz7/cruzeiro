@@ -1,0 +1,1605 @@
+{
+ "schema": "visa-routes/1",
+ "disclaimer": "Comparação simples entre o seu perfil e os requisitos publicados pelo governo australiano. Não é aconselhamento migratório: confirme tudo em immi.homeaffairs.gov.au ou com um agente de migração registrado (MARA). \"Atende\" não significa aprovado.",
+ "categories": {
+  "temporaria": "Temporárias",
+  "estudo": "Estudo",
+  "trabalho": "Trabalho",
+  "permanente": "Residência permanente",
+  "familia": "Família",
+  "busca": "Visita"
+ },
+ "long_term": {
+  "text": "Residência permanente e cidadania: os caminhos mais comuns passam por estudo → 485 → pontos (189/190/491) ou patrocínio (482 → 186). Tempo e regras mudam todo ano (julho)."
+ },
+ "not_included": "Fora daqui: Business Innovation, Global Talent (858), Employer Nomination (186) direto, Training (407), Pacific Engagement, cidadania por descendência e vistos de aposentado. Ainda sem dados conferidos.",
+ "routes": [
+  {
+   "id": "whm462",
+   "cat": "temporaria",
+   "name": "Work and Holiday (462)",
+   "fee_ref": "taxa_462",
+   "funds_ref": "fundos_whm",
+   "funds_months": 1,
+   "summary": "1 ano para viajar e trabalhar em qualquer emprego, de 18 a 30 anos. É o caminho mais curto, mas a cota do Brasil (500 por ano) estava PAUSADA em 17/12/2026.",
+   "duration": {
+    "value": 12,
+    "unit": "meses (podem virar 2º e 3º ano com trabalho em áreas específicas)",
+    "source_id": "immi-462",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true
+   },
+   "work": {
+    "text": "Qualquer emprego, sem patrocinador. Para o 2º ano: 88 dias de \"specified work\" (agro, pesca, construção, turismo no norte/remoto); a partir de 1º/03/2027 passam a ser 120 dias e precisa de registro/convite. 3º ano: 6 meses.",
+    "source_id": "immi-462-specified",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true
+   },
+   "requirements": [
+    {
+     "id": "cota",
+     "text": "Cota do Brasil aberta (500 vagas por ano)",
+     "check": {
+      "calc": "aberto",
+      "ref": "whm_status_brasil"
+     },
+     "source_id": "immi-whm-caps"
+    },
+    {
+     "id": "idade",
+     "text": "Ter de 18 a 30 anos no pedido",
+     "check": {
+      "all": [
+       {
+        "field": "idade",
+        "op": ">=",
+        "value": 18
+       },
+       {
+        "field": "idade",
+        "op": "<=",
+        "value": 30
+       }
+      ]
+     },
+     "source_id": "immi-462"
+    },
+    {
+     "id": "estudo",
+     "text": "Pelo menos 2 anos de ensino superior concluídos (exigência para brasileiros)",
+     "check": {
+      "any": [
+       {
+        "field": "formacao",
+        "op": "in",
+        "value": [
+         "superior",
+         "pos",
+         "doutorado"
+        ]
+       },
+       {
+        "field": "anos_superior",
+        "op": ">=",
+        "value": 2
+       }
+      ]
+     },
+     "source_id": "immi-462"
+    },
+    {
+     "id": "ingles",
+     "text": "Inglês pelo menos \"Functional\", com teste de até 12 meses",
+     "check": {
+      "field": "ingles_teste",
+      "op": "in",
+      "value": [
+       "functional",
+       "vocational",
+       "competent",
+       "proficient",
+       "superior"
+      ]
+     },
+     "source_id": "immi-462"
+    },
+    {
+     "id": "filhos",
+     "text": "Sem filhos dependentes junto (o pedido é individual)",
+     "check": {
+      "field": "dependentes",
+      "op": "==",
+      "value": 0
+     },
+     "source_id": "immi-462"
+    },
+    {
+     "id": "primeiro",
+     "text": "Nunca ter tido um 417/462 antes (para o primeiro visto)",
+     "check": {
+      "field": "wh_usado",
+      "op": "==",
+      "value": false
+     },
+     "source_id": "immi-462"
+    },
+    {
+     "id": "fundos",
+     "text": "Dinheiro: cerca de AUD 5.000 + a passagem de volta",
+     "check": {
+      "calc": "fundos",
+      "ref": "fundos_whm",
+      "meses": 1
+     },
+     "source_id": "immi-462"
+    }
+   ],
+   "next_status": [
+    {
+     "text": "2º e 3º ano de 462 com trabalho específico; ou trocar para estudante (500) ou patrocínio (482). Prazo de 12 meses conta desde a entrada."
+    }
+   ],
+   "checklist": [
+    "Passaporte válido",
+    "Teste de inglês (se pedido)",
+    "Antecedentes criminais da Polícia Federal (se pedido)",
+    "Exames médicos (se pedidos, com médico credenciado)",
+    "Biometria (se pedida)",
+    "Comprovante dos 2 anos de faculdade (histórico/diploma)",
+    "Extrato com ~AUD 5.000 + passagem de volta"
+   ],
+   "links": [
+    "immi-462",
+    "immi-whm-caps",
+    "immi-462-specified"
+   ]
+  },
+  {
+   "id": "estudante500",
+   "cat": "estudo",
+   "name": "Estudante (500)",
+   "fee_ref": "taxa_500",
+   "funds_ref": "fundos_estudo_ano",
+   "funds_months": 1,
+   "summary": "Estudar um curso registrado (inglês, técnico VET, graduação ou pós) podendo trabalhar 48 horas por quinzena. É o caminho mais usado por brasileiros hoje, mas é o mais caro antes de ir.",
+   "duration": {
+    "value": null,
+    "unit": "a duração do curso",
+    "source_id": null,
+    "retrieved_at": "2026-12-17",
+    "confidence": "low",
+    "verify_before_use": true,
+    "status": "unknown"
+   },
+   "work": {
+    "text": "48 horas por quinzena durante as aulas, sem limite nas férias. Mestrado de pesquisa e doutorado: sem limite.",
+    "source_id": "immi-500",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true
+   },
+   "requirements": [
+    {
+     "id": "coe",
+     "text": "Matrícula num curso registrado (CoE da escola)",
+     "check": {
+      "manual": true
+     },
+     "source_id": "immi-500"
+    },
+    {
+     "id": "ingles",
+     "text": "Inglês conforme o curso e o visto (teste aceito)",
+     "check": {
+      "manual": true,
+      "hint": {
+       "field": "ingles",
+       "op": ">=",
+       "value": "B1"
+      }
+     },
+     "source_id": "immi-500"
+    },
+    {
+     "id": "genuino",
+     "text": "Ser \"estudante genuíno\" (explicar por que esse curso, essa escola e esse país)",
+     "check": {
+      "manual": true
+     },
+     "source_id": "immi-500"
+    },
+    {
+     "id": "oshc",
+     "text": "Seguro-saúde OSHC durante todo o visto",
+     "check": {
+      "manual": true
+     },
+     "source_id": "immi-500"
+    },
+    {
+     "id": "fundos",
+     "text": "Dinheiro: AUD 29.710 de custo de vida para 1 ano + curso de 12 meses + viagem",
+     "check": {
+      "calc": "fundos",
+      "ref": "fundos_estudo_ano",
+      "meses": 1,
+      "mais": "curso"
+     },
+     "source_id": "immi-500"
+    }
+   ],
+   "next_status": [
+    {
+     "text": "Depois de uma graduação ou pós de 2 anos+ na Austrália: Temporary Graduate (485). Estudo conta pontos no 189/190/491."
+    }
+   ],
+   "checklist": [
+    "Passaporte válido",
+    "Teste de inglês (se pedido)",
+    "Antecedentes criminais da Polícia Federal (se pedido)",
+    "Exames médicos (se pedidos, com médico credenciado)",
+    "Biometria (se pedida)",
+    "Carta de oferta e CoE",
+    "Comprovante de pagamento do curso",
+    "Extrato bancário (vida + curso + viagem)",
+    "OSHC contratado"
+   ],
+   "links": [
+    "immi-500"
+   ]
+  },
+  {
+   "id": "graduado485",
+   "cat": "trabalho",
+   "name": "Temporary Graduate (485)",
+   "fee_ref": "taxa_485",
+   "summary": "Para quem terminou graduação ou pós na Austrália: fica e trabalha em qualquer coisa por 2 a 4 anos. Não dá para pedir direto do Brasil.",
+   "duration": {
+    "value": 2,
+    "unit": "anos (bacharelado; 3 mestrado; 4 doutorado)",
+    "source_id": "immi-485",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true
+   },
+   "work": {
+    "text": "Trabalho sem restrição.",
+    "source_id": "immi-485",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true
+   },
+   "requirements": [
+    {
+     "id": "estudo_au",
+     "text": "Diploma de graduação ou pós feito na Austrália, concluído nos últimos 6 meses",
+     "check": {
+      "field": "estudou_australia",
+      "op": "==",
+      "value": true
+     },
+     "source_id": "immi-485"
+    },
+    {
+     "id": "idade",
+     "text": "Até 35 anos (até 50 para mestrado de pesquisa e doutorado)",
+     "check": {
+      "field": "idade",
+      "op": "<=",
+      "value": 35
+     },
+     "source_id": "immi-485"
+    },
+    {
+     "id": "ingles",
+     "text": "Inglês: IELTS geral 6,5 ou equivalente",
+     "check": {
+      "field": "ingles_teste",
+      "op": "in",
+      "value": [
+       "proficient",
+       "superior"
+      ]
+     },
+     "source_id": "immi-485"
+    }
+   ],
+   "next_status": [
+    {
+     "text": "Ganhar experiência australiana (pontos) para 189/190/491 ou patrocínio 482."
+    }
+   ],
+   "checklist": [
+    "Passaporte válido",
+    "Teste de inglês (se pedido)",
+    "Antecedentes criminais da Polícia Federal (se pedido)",
+    "Exames médicos (se pedidos, com médico credenciado)",
+    "Biometria (se pedida)",
+    "Diploma/declaração de conclusão australiana"
+   ],
+   "links": [
+    "immi-485"
+   ]
+  },
+  {
+   "id": "sid482",
+   "cat": "trabalho",
+   "name": "Skills in Demand — patrocinado (482)",
+   "fee_ref": "taxa_482",
+   "summary": "Uma empresa australiana te contrata e patrocina. Precisa de profissão na lista, 1 ano de experiência e salário acima do mínimo do patrocínio.",
+   "duration": {
+    "value": 4,
+    "unit": "anos (máximo)",
+    "source_id": "immi-482",
+    "retrieved_at": "2026-12-17",
+    "confidence": "medium",
+    "verify_before_use": true
+   },
+   "work": {
+    "text": "Só para o empregador que patrocinou, na profissão nomeada.",
+    "source_id": "immi-482",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true
+   },
+   "requirements": [
+    {
+     "id": "oferta",
+     "text": "Oferta de emprego de um empregador aprovado como patrocinador",
+     "check": {
+      "field": "oferta_emprego",
+      "op": "==",
+      "value": true
+     },
+     "source_id": "immi-482"
+    },
+    {
+     "id": "experiencia",
+     "text": "Pelo menos 1 ano de experiência na profissão",
+     "check": {
+      "field": "experiencia_anos",
+      "op": ">=",
+      "value": 1
+     },
+     "source_id": "immi-482"
+    },
+    {
+     "id": "lista",
+     "text": "Profissão na lista do Core Skills (CSOL) e skills assessment se pedido",
+     "check": {
+      "manual": true
+     },
+     "source_id": "immi-482"
+    },
+    {
+     "id": "salario",
+     "text": "Salário anual de pelo menos AUD 79.423 (CSIT) e no valor de mercado",
+     "check": {
+      "calc": "min_ref",
+      "field": "salario_anual",
+      "ref": "csit"
+     },
+     "source_id": "immi-482"
+    }
+   ],
+   "next_status": [
+    {
+     "text": "Depois de 2 anos com o patrocinador, pode haver caminho para residência permanente (186). Conferir."
+    }
+   ],
+   "checklist": [
+    "Passaporte válido",
+    "Teste de inglês (se pedido)",
+    "Antecedentes criminais da Polícia Federal (se pedido)",
+    "Exames médicos (se pedidos, com médico credenciado)",
+    "Biometria (se pedida)",
+    "Contrato e nomeação do empregador",
+    "Comprovantes de experiência"
+   ],
+   "links": [
+    "immi-482"
+   ]
+  },
+  {
+   "id": "skilled189",
+   "cat": "permanente",
+   "name": "Skilled Independent — residência permanente (189)",
+   "fee_ref": "taxa_189",
+   "summary": "Residência permanente sem patrocinador, pelo teste de pontos. Precisa de profissão na lista, skills assessment, menos de 45 anos e convite (os convites saem para quem tem mais pontos).",
+   "duration": {
+    "value": "permanente",
+    "unit": "",
+    "source_id": "immi-189",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true
+   },
+   "work": {
+    "text": "Sem restrição: residente permanente, com Medicare.",
+    "source_id": "immi-189",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true
+   },
+   "requirements": [
+    {
+     "id": "idade",
+     "text": "Menos de 45 anos no convite",
+     "check": {
+      "field": "idade",
+      "op": "<",
+      "value": 45
+     },
+     "source_id": "immi-189"
+    },
+    {
+     "id": "skills",
+     "text": "Skills assessment positivo na profissão",
+     "check": {
+      "field": "skills_assessment",
+      "op": "==",
+      "value": "sim"
+     },
+     "source_id": "immi-189"
+    },
+    {
+     "id": "ingles",
+     "text": "Inglês pelo menos \"Competent\"",
+     "check": {
+      "field": "ingles_teste",
+      "op": "in",
+      "value": [
+       "competent",
+       "proficient",
+       "superior"
+      ]
+     },
+     "source_id": "immi-189"
+    },
+    {
+     "id": "pontos",
+     "text": "65 pontos ou mais (e ser convidado)",
+     "check": {
+      "calc": "pontos",
+      "min": 65
+     },
+     "source_id": "immi-points"
+    }
+   ],
+   "points": {
+    "source_id": "immi-points",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true,
+    "notes": "Tabela do teste de pontos (resumo). A experiência no total soma no máximo 20 pontos; formação conta só a mais alta. Há outros itens (Professional Year, estudo regional, STEM de pesquisa, parceiro qualificado). Teste novo a partir de 1º/07/2027.",
+    "max_experiencia": 20,
+    "items": [
+     {
+      "text": "Idade 18–24",
+      "points": 25,
+      "check": {
+       "all": [
+        {
+         "field": "idade",
+         "op": ">=",
+         "value": 18
+        },
+        {
+         "field": "idade",
+         "op": "<=",
+         "value": 24
+        }
+       ]
+      }
+     },
+     {
+      "text": "Idade 25–32",
+      "points": 30,
+      "check": {
+       "all": [
+        {
+         "field": "idade",
+         "op": ">=",
+         "value": 25
+        },
+        {
+         "field": "idade",
+         "op": "<=",
+         "value": 32
+        }
+       ]
+      }
+     },
+     {
+      "text": "Idade 33–39",
+      "points": 25,
+      "check": {
+       "all": [
+        {
+         "field": "idade",
+         "op": ">=",
+         "value": 33
+        },
+        {
+         "field": "idade",
+         "op": "<=",
+         "value": 39
+        }
+       ]
+      }
+     },
+     {
+      "text": "Idade 40–44",
+      "points": 15,
+      "check": {
+       "all": [
+        {
+         "field": "idade",
+         "op": ">=",
+         "value": 40
+        },
+        {
+         "field": "idade",
+         "op": "<=",
+         "value": 44
+        }
+       ]
+      }
+     },
+     {
+      "text": "Inglês Superior (teste)",
+      "points": 20,
+      "check": {
+       "field": "ingles_teste",
+       "op": "==",
+       "value": "superior"
+      }
+     },
+     {
+      "text": "Inglês Proficient (teste)",
+      "points": 10,
+      "check": {
+       "field": "ingles_teste",
+       "op": "==",
+       "value": "proficient"
+      }
+     },
+     {
+      "text": "Experiência fora da Austrália na profissão: 3–4 anos (últimos 10)",
+      "points": 5,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_anos",
+         "op": ">=",
+         "value": 3
+        },
+        {
+         "field": "experiencia_anos",
+         "op": "<",
+         "value": 5
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência fora da Austrália na profissão: 5–7 anos",
+      "points": 10,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_anos",
+         "op": ">=",
+         "value": 5
+        },
+        {
+         "field": "experiencia_anos",
+         "op": "<",
+         "value": 8
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência fora da Austrália na profissão: 8+ anos",
+      "points": 15,
+      "check": {
+       "field": "experiencia_anos",
+       "op": ">=",
+       "value": 8
+      }
+     },
+     {
+      "text": "Experiência NA Austrália na profissão: 1–2 anos",
+      "points": 5,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_au_anos",
+         "op": ">=",
+         "value": 1
+        },
+        {
+         "field": "experiencia_au_anos",
+         "op": "<",
+         "value": 3
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência NA Austrália: 3–4 anos",
+      "points": 10,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_au_anos",
+         "op": ">=",
+         "value": 3
+        },
+        {
+         "field": "experiencia_au_anos",
+         "op": "<",
+         "value": 5
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência NA Austrália: 5–7 anos",
+      "points": 15,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_au_anos",
+         "op": ">=",
+         "value": 5
+        },
+        {
+         "field": "experiencia_au_anos",
+         "op": "<",
+         "value": 8
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência NA Austrália: 8+ anos",
+      "points": 20,
+      "check": {
+       "field": "experiencia_au_anos",
+       "op": ">=",
+       "value": 8
+      }
+     },
+     {
+      "text": "Doutorado",
+      "points": 20,
+      "check": {
+       "field": "formacao",
+       "op": "==",
+       "value": "doutorado"
+      }
+     },
+     {
+      "text": "Bacharelado/licenciatura (ou mestrado), reconhecido pela autoridade de avaliação",
+      "points": 15,
+      "check": {
+       "field": "formacao",
+       "op": "in",
+       "value": [
+        "superior",
+        "pos"
+       ]
+      }
+     },
+     {
+      "text": "Diploma/trade australiano ou qualificação reconhecida pela autoridade de avaliação",
+      "points": 10,
+      "check": {
+       "field": "formacao",
+       "op": "==",
+       "value": "tecnico"
+      }
+     },
+     {
+      "text": "Estudou na Austrália (requisito de estudo australiano)",
+      "points": 5,
+      "check": {
+       "field": "estudou_australia",
+       "op": "==",
+       "value": true
+      }
+     },
+     {
+      "text": "Credentialled community language (NAATI, ex.: português)",
+      "points": 5,
+      "check": {
+       "field": "naati_ccl",
+       "op": "==",
+       "value": true
+      }
+     },
+     {
+      "text": "Solteiro(a) ou parceiro(a) australiano(a)/residente permanente",
+      "points": 10,
+      "check": {
+       "any": [
+        {
+         "field": "estado_civil",
+         "op": "in",
+         "value": [
+          "solteiro",
+          "namorando",
+          "separado"
+         ]
+        },
+        {
+         "field": "parceiro_au",
+         "op": "==",
+         "value": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "next_status": [
+    {
+     "text": "Cidadania australiana depois do tempo de residência exigido (conferir)."
+    }
+   ],
+   "checklist": [
+    "Passaporte válido",
+    "Teste de inglês (se pedido)",
+    "Antecedentes criminais da Polícia Federal (se pedido)",
+    "Exames médicos (se pedidos, com médico credenciado)",
+    "Biometria (se pedida)",
+    "Resultado do skills assessment",
+    "EOI no SkillSelect"
+   ],
+   "links": [
+    "immi-189",
+    "immi-points"
+   ]
+  },
+  {
+   "id": "nominated190",
+   "cat": "permanente",
+   "name": "Skilled Nominated — residência permanente (190)",
+   "fee_ref": "taxa_190",
+   "summary": "Igual ao 189, mas um estado ou território te nomeia (+5 pontos). Cada estado tem sua lista e suas regras.",
+   "duration": {
+    "value": "permanente",
+    "unit": "",
+    "source_id": "immi-190",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true
+   },
+   "work": {
+    "text": "Sem restrição: residente permanente, com Medicare.",
+    "source_id": "immi-190",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true
+   },
+   "requirements": [
+    {
+     "id": "idade",
+     "text": "Menos de 45 anos no convite",
+     "check": {
+      "field": "idade",
+      "op": "<",
+      "value": 45
+     },
+     "source_id": "immi-190"
+    },
+    {
+     "id": "skills",
+     "text": "Skills assessment positivo na profissão",
+     "check": {
+      "field": "skills_assessment",
+      "op": "==",
+      "value": "sim"
+     },
+     "source_id": "immi-190"
+    },
+    {
+     "id": "nomeacao",
+     "text": "Nomeação de um estado ou território",
+     "check": {
+      "manual": true
+     },
+     "source_id": "immi-190"
+    },
+    {
+     "id": "pontos",
+     "text": "65 pontos ou mais (contando os 5 da nomeação)",
+     "check": {
+      "calc": "pontos",
+      "min": 65
+     },
+     "source_id": "immi-points"
+    }
+   ],
+   "points": {
+    "source_id": "immi-points",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true,
+    "notes": "Tabela do teste de pontos (resumo). A experiência no total soma no máximo 20 pontos; formação conta só a mais alta. Há outros itens (Professional Year, estudo regional, STEM de pesquisa, parceiro qualificado). Teste novo a partir de 1º/07/2027.",
+    "max_experiencia": 20,
+    "items": [
+     {
+      "text": "Idade 18–24",
+      "points": 25,
+      "check": {
+       "all": [
+        {
+         "field": "idade",
+         "op": ">=",
+         "value": 18
+        },
+        {
+         "field": "idade",
+         "op": "<=",
+         "value": 24
+        }
+       ]
+      }
+     },
+     {
+      "text": "Idade 25–32",
+      "points": 30,
+      "check": {
+       "all": [
+        {
+         "field": "idade",
+         "op": ">=",
+         "value": 25
+        },
+        {
+         "field": "idade",
+         "op": "<=",
+         "value": 32
+        }
+       ]
+      }
+     },
+     {
+      "text": "Idade 33–39",
+      "points": 25,
+      "check": {
+       "all": [
+        {
+         "field": "idade",
+         "op": ">=",
+         "value": 33
+        },
+        {
+         "field": "idade",
+         "op": "<=",
+         "value": 39
+        }
+       ]
+      }
+     },
+     {
+      "text": "Idade 40–44",
+      "points": 15,
+      "check": {
+       "all": [
+        {
+         "field": "idade",
+         "op": ">=",
+         "value": 40
+        },
+        {
+         "field": "idade",
+         "op": "<=",
+         "value": 44
+        }
+       ]
+      }
+     },
+     {
+      "text": "Inglês Superior (teste)",
+      "points": 20,
+      "check": {
+       "field": "ingles_teste",
+       "op": "==",
+       "value": "superior"
+      }
+     },
+     {
+      "text": "Inglês Proficient (teste)",
+      "points": 10,
+      "check": {
+       "field": "ingles_teste",
+       "op": "==",
+       "value": "proficient"
+      }
+     },
+     {
+      "text": "Experiência fora da Austrália na profissão: 3–4 anos (últimos 10)",
+      "points": 5,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_anos",
+         "op": ">=",
+         "value": 3
+        },
+        {
+         "field": "experiencia_anos",
+         "op": "<",
+         "value": 5
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência fora da Austrália na profissão: 5–7 anos",
+      "points": 10,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_anos",
+         "op": ">=",
+         "value": 5
+        },
+        {
+         "field": "experiencia_anos",
+         "op": "<",
+         "value": 8
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência fora da Austrália na profissão: 8+ anos",
+      "points": 15,
+      "check": {
+       "field": "experiencia_anos",
+       "op": ">=",
+       "value": 8
+      }
+     },
+     {
+      "text": "Experiência NA Austrália na profissão: 1–2 anos",
+      "points": 5,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_au_anos",
+         "op": ">=",
+         "value": 1
+        },
+        {
+         "field": "experiencia_au_anos",
+         "op": "<",
+         "value": 3
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência NA Austrália: 3–4 anos",
+      "points": 10,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_au_anos",
+         "op": ">=",
+         "value": 3
+        },
+        {
+         "field": "experiencia_au_anos",
+         "op": "<",
+         "value": 5
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência NA Austrália: 5–7 anos",
+      "points": 15,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_au_anos",
+         "op": ">=",
+         "value": 5
+        },
+        {
+         "field": "experiencia_au_anos",
+         "op": "<",
+         "value": 8
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência NA Austrália: 8+ anos",
+      "points": 20,
+      "check": {
+       "field": "experiencia_au_anos",
+       "op": ">=",
+       "value": 8
+      }
+     },
+     {
+      "text": "Doutorado",
+      "points": 20,
+      "check": {
+       "field": "formacao",
+       "op": "==",
+       "value": "doutorado"
+      }
+     },
+     {
+      "text": "Bacharelado/licenciatura (ou mestrado), reconhecido pela autoridade de avaliação",
+      "points": 15,
+      "check": {
+       "field": "formacao",
+       "op": "in",
+       "value": [
+        "superior",
+        "pos"
+       ]
+      }
+     },
+     {
+      "text": "Diploma/trade australiano ou qualificação reconhecida pela autoridade de avaliação",
+      "points": 10,
+      "check": {
+       "field": "formacao",
+       "op": "==",
+       "value": "tecnico"
+      }
+     },
+     {
+      "text": "Estudou na Austrália (requisito de estudo australiano)",
+      "points": 5,
+      "check": {
+       "field": "estudou_australia",
+       "op": "==",
+       "value": true
+      }
+     },
+     {
+      "text": "Credentialled community language (NAATI, ex.: português)",
+      "points": 5,
+      "check": {
+       "field": "naati_ccl",
+       "op": "==",
+       "value": true
+      }
+     },
+     {
+      "text": "Solteiro(a) ou parceiro(a) australiano(a)/residente permanente",
+      "points": 10,
+      "check": {
+       "any": [
+        {
+         "field": "estado_civil",
+         "op": "in",
+         "value": [
+          "solteiro",
+          "namorando",
+          "separado"
+         ]
+        },
+        {
+         "field": "parceiro_au",
+         "op": "==",
+         "value": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "Nomeação estadual (190)",
+      "points": 5,
+      "check": {
+       "field": "idade",
+       "op": ">=",
+       "value": 0
+      }
+     }
+    ]
+   },
+   "next_status": [
+    {
+     "text": "Compromisso de morar no estado que nomeou (conferir a regra do estado)."
+    }
+   ],
+   "checklist": [
+    "Passaporte válido",
+    "Teste de inglês (se pedido)",
+    "Antecedentes criminais da Polícia Federal (se pedido)",
+    "Exames médicos (se pedidos, com médico credenciado)",
+    "Biometria (se pedida)",
+    "Resultado do skills assessment",
+    "EOI e pedido de nomeação no estado"
+   ],
+   "links": [
+    "immi-190",
+    "immi-points"
+   ]
+  },
+  {
+   "id": "regional491",
+   "cat": "permanente",
+   "name": "Skilled Work Regional (491)",
+   "fee_ref": "taxa_491",
+   "summary": "Visto provisório de 5 anos para morar e trabalhar em área regional, com nomeação de estado ou patrocínio de parente (+15 pontos). Abre caminho para a residência permanente.",
+   "duration": {
+    "value": 5,
+    "unit": "anos",
+    "source_id": "immi-491",
+    "retrieved_at": "2026-12-17",
+    "confidence": "medium",
+    "verify_before_use": true
+   },
+   "work": {
+    "text": "Trabalhar e morar em área regional designada.",
+    "source_id": "immi-491",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true
+   },
+   "requirements": [
+    {
+     "id": "idade",
+     "text": "Menos de 45 anos no convite",
+     "check": {
+      "field": "idade",
+      "op": "<",
+      "value": 45
+     },
+     "source_id": "immi-491"
+    },
+    {
+     "id": "skills",
+     "text": "Skills assessment positivo na profissão",
+     "check": {
+      "field": "skills_assessment",
+      "op": "==",
+      "value": "sim"
+     },
+     "source_id": "immi-491"
+    },
+    {
+     "id": "nomeacao",
+     "text": "Nomeação de estado ou patrocínio de parente elegível em área regional",
+     "check": {
+      "manual": true
+     },
+     "source_id": "immi-491"
+    },
+    {
+     "id": "pontos",
+     "text": "65 pontos ou mais (contando os 15 da nomeação)",
+     "check": {
+      "calc": "pontos",
+      "min": 65
+     },
+     "source_id": "immi-points"
+    }
+   ],
+   "points": {
+    "source_id": "immi-points",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true,
+    "notes": "Tabela do teste de pontos (resumo). A experiência no total soma no máximo 20 pontos; formação conta só a mais alta. Há outros itens (Professional Year, estudo regional, STEM de pesquisa, parceiro qualificado). Teste novo a partir de 1º/07/2027.",
+    "max_experiencia": 20,
+    "items": [
+     {
+      "text": "Idade 18–24",
+      "points": 25,
+      "check": {
+       "all": [
+        {
+         "field": "idade",
+         "op": ">=",
+         "value": 18
+        },
+        {
+         "field": "idade",
+         "op": "<=",
+         "value": 24
+        }
+       ]
+      }
+     },
+     {
+      "text": "Idade 25–32",
+      "points": 30,
+      "check": {
+       "all": [
+        {
+         "field": "idade",
+         "op": ">=",
+         "value": 25
+        },
+        {
+         "field": "idade",
+         "op": "<=",
+         "value": 32
+        }
+       ]
+      }
+     },
+     {
+      "text": "Idade 33–39",
+      "points": 25,
+      "check": {
+       "all": [
+        {
+         "field": "idade",
+         "op": ">=",
+         "value": 33
+        },
+        {
+         "field": "idade",
+         "op": "<=",
+         "value": 39
+        }
+       ]
+      }
+     },
+     {
+      "text": "Idade 40–44",
+      "points": 15,
+      "check": {
+       "all": [
+        {
+         "field": "idade",
+         "op": ">=",
+         "value": 40
+        },
+        {
+         "field": "idade",
+         "op": "<=",
+         "value": 44
+        }
+       ]
+      }
+     },
+     {
+      "text": "Inglês Superior (teste)",
+      "points": 20,
+      "check": {
+       "field": "ingles_teste",
+       "op": "==",
+       "value": "superior"
+      }
+     },
+     {
+      "text": "Inglês Proficient (teste)",
+      "points": 10,
+      "check": {
+       "field": "ingles_teste",
+       "op": "==",
+       "value": "proficient"
+      }
+     },
+     {
+      "text": "Experiência fora da Austrália na profissão: 3–4 anos (últimos 10)",
+      "points": 5,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_anos",
+         "op": ">=",
+         "value": 3
+        },
+        {
+         "field": "experiencia_anos",
+         "op": "<",
+         "value": 5
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência fora da Austrália na profissão: 5–7 anos",
+      "points": 10,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_anos",
+         "op": ">=",
+         "value": 5
+        },
+        {
+         "field": "experiencia_anos",
+         "op": "<",
+         "value": 8
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência fora da Austrália na profissão: 8+ anos",
+      "points": 15,
+      "check": {
+       "field": "experiencia_anos",
+       "op": ">=",
+       "value": 8
+      }
+     },
+     {
+      "text": "Experiência NA Austrália na profissão: 1–2 anos",
+      "points": 5,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_au_anos",
+         "op": ">=",
+         "value": 1
+        },
+        {
+         "field": "experiencia_au_anos",
+         "op": "<",
+         "value": 3
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência NA Austrália: 3–4 anos",
+      "points": 10,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_au_anos",
+         "op": ">=",
+         "value": 3
+        },
+        {
+         "field": "experiencia_au_anos",
+         "op": "<",
+         "value": 5
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência NA Austrália: 5–7 anos",
+      "points": 15,
+      "check": {
+       "all": [
+        {
+         "field": "experiencia_au_anos",
+         "op": ">=",
+         "value": 5
+        },
+        {
+         "field": "experiencia_au_anos",
+         "op": "<",
+         "value": 8
+        }
+       ]
+      }
+     },
+     {
+      "text": "Experiência NA Austrália: 8+ anos",
+      "points": 20,
+      "check": {
+       "field": "experiencia_au_anos",
+       "op": ">=",
+       "value": 8
+      }
+     },
+     {
+      "text": "Doutorado",
+      "points": 20,
+      "check": {
+       "field": "formacao",
+       "op": "==",
+       "value": "doutorado"
+      }
+     },
+     {
+      "text": "Bacharelado/licenciatura (ou mestrado), reconhecido pela autoridade de avaliação",
+      "points": 15,
+      "check": {
+       "field": "formacao",
+       "op": "in",
+       "value": [
+        "superior",
+        "pos"
+       ]
+      }
+     },
+     {
+      "text": "Diploma/trade australiano ou qualificação reconhecida pela autoridade de avaliação",
+      "points": 10,
+      "check": {
+       "field": "formacao",
+       "op": "==",
+       "value": "tecnico"
+      }
+     },
+     {
+      "text": "Estudou na Austrália (requisito de estudo australiano)",
+      "points": 5,
+      "check": {
+       "field": "estudou_australia",
+       "op": "==",
+       "value": true
+      }
+     },
+     {
+      "text": "Credentialled community language (NAATI, ex.: português)",
+      "points": 5,
+      "check": {
+       "field": "naati_ccl",
+       "op": "==",
+       "value": true
+      }
+     },
+     {
+      "text": "Solteiro(a) ou parceiro(a) australiano(a)/residente permanente",
+      "points": 10,
+      "check": {
+       "any": [
+        {
+         "field": "estado_civil",
+         "op": "in",
+         "value": [
+          "solteiro",
+          "namorando",
+          "separado"
+         ]
+        },
+        {
+         "field": "parceiro_au",
+         "op": "==",
+         "value": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "Nomeação/patrocínio regional (491)",
+      "points": 15,
+      "check": {
+       "field": "idade",
+       "op": ">=",
+       "value": 0
+      }
+     }
+    ]
+   },
+   "next_status": [
+    {
+     "text": "Residência permanente regional (191) depois de morar e ter renda em área regional (conferir)."
+    }
+   ],
+   "checklist": [
+    "Passaporte válido",
+    "Teste de inglês (se pedido)",
+    "Antecedentes criminais da Polícia Federal (se pedido)",
+    "Exames médicos (se pedidos, com médico credenciado)",
+    "Biometria (se pedida)",
+    "Resultado do skills assessment",
+    "EOI e nomeação"
+   ],
+   "links": [
+    "immi-491",
+    "immi-points"
+   ]
+  },
+  {
+   "id": "parceiro",
+   "cat": "familia",
+   "name": "Parceiro(a) de australiano(a) (309/100 ou 820/801)",
+   "fee_ref": "taxa_partner",
+   "summary": "Para quem é casado(a) ou em união estável com cidadão(ã) australiano(a), residente permanente ou neozelandês(a) elegível.",
+   "duration": {
+    "value": "temporário → permanente",
+    "unit": "",
+    "source_id": "immi-309",
+    "retrieved_at": "2026-12-17",
+    "confidence": "medium",
+    "verify_before_use": true
+   },
+   "work": {
+    "text": "Pode trabalhar.",
+    "source_id": "immi-309",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true
+   },
+   "requirements": [
+    {
+     "id": "parceiro",
+     "text": "Parceiro(a) australiano(a), residente permanente ou neozelandês(a) elegível",
+     "check": {
+      "field": "parceiro_au",
+      "op": "==",
+      "value": true
+     },
+     "source_id": "immi-309"
+    },
+    {
+     "id": "relacao",
+     "text": "Relação genuína e contínua (provas)",
+     "check": {
+      "manual": true
+     },
+     "source_id": "immi-309"
+    }
+   ],
+   "next_status": [
+    {
+     "text": "Etapa permanente (100 ou 801) depois da avaliação."
+    }
+   ],
+   "checklist": [
+    "Passaporte válido",
+    "Teste de inglês (se pedido)",
+    "Antecedentes criminais da Polícia Federal (se pedido)",
+    "Exames médicos (se pedidos, com médico credenciado)",
+    "Biometria (se pedida)",
+    "Provas da relação (casamento, união, vida em comum)"
+   ],
+   "links": [
+    "immi-309",
+    "immi-820"
+   ]
+  },
+  {
+   "id": "visitante600",
+   "cat": "busca",
+   "name": "Turista (600) — NÃO pode trabalhar",
+   "fee_ref": "taxa_600",
+   "funds_ref": null,
+   "summary": "Serve para conhecer o país ou visitar escolas. Não permite trabalhar: não é rota de mudança.",
+   "duration": {
+    "value": null,
+    "unit": "",
+    "source_id": null,
+    "retrieved_at": "2026-12-17",
+    "confidence": "low",
+    "verify_before_use": true,
+    "status": "unknown"
+   },
+   "work": {
+    "text": "Trabalho NÃO permitido.",
+    "source_id": "immi-600",
+    "retrieved_at": "2026-12-17",
+    "confidence": "high",
+    "verify_before_use": true
+   },
+   "requirements": [
+    {
+     "id": "fundos",
+     "text": "Dinheiro para a viagem (sem valor fixo publicado)",
+     "check": {
+      "manual": true
+     },
+     "source_id": "immi-600"
+    }
+   ],
+   "next_status": [
+    {
+     "text": "Volte ao Brasil; mude de visto só pelos caminhos legais."
+    }
+   ],
+   "checklist": [
+    "Passaporte válido"
+   ],
+   "links": [
+    "immi-600"
+   ]
+  }
+ ]
+}

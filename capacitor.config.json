@@ -1,0 +1,17 @@
+{
+  "appId": "com.riktarov.cruzeiro",
+  "appName": "Cruzeiro",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "statsUrl": "",
+      "updateUrl": "",
+      "channelUrl": "",
+      "appReadyTimeout": 30000
+    }
+  },
+  "android": {
+    "backgroundColor": "#F3F0E8"
+  }
+}

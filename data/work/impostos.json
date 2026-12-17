@@ -1,0 +1,120 @@
+{
+ "schema": "taxes-au/1",
+ "notes": "Faixas de imposto de renda 2026-27 (ano fiscal de 1º/07/2026 a 30/06/2027). from/to/base/rate em AUD por ano.",
+ "values": {
+  "residente_2026_27": {
+   "label": "Imposto de renda — residente fiscal, 2026-27",
+   "value": [
+    [
+     0,
+     18200,
+     0,
+     0
+    ],
+    [
+     18200,
+     45000,
+     0,
+     0.15
+    ],
+    [
+     45000,
+     135000,
+     4020,
+     0.3
+    ],
+    [
+     135000,
+     190000,
+     31020,
+     0.37
+    ],
+    [
+     190000,
+     null,
+     51370,
+     0.45
+    ]
+   ],
+   "unit": "[de, até, base, alíquota]",
+   "source_id": "ato-resident",
+   "retrieved_at": "2026-12-17",
+   "confidence": "medium",
+   "verify_before_use": true,
+   "ttl_days": 365,
+   "notes": "Não inclui compensações (LITO etc.): o líquido real de renda baixa pode ser um pouco maior."
+  },
+  "whm_2026_27": {
+   "label": "Imposto de renda — Working Holiday Maker (417/462), 2026-27",
+   "value": [
+    [
+     0,
+     45000,
+     0,
+     0.15
+    ],
+    [
+     45000,
+     135000,
+     6750,
+     0.3
+    ],
+    [
+     135000,
+     190000,
+     33750,
+     0.37
+    ],
+    [
+     190000,
+     null,
+     54100,
+     0.45
+    ]
+   ],
+   "unit": "[de, até, base, alíquota]",
+   "source_id": "ato-whm",
+   "retrieved_at": "2026-12-17",
+   "confidence": "medium",
+   "verify_before_use": true,
+   "ttl_days": 365,
+   "notes": "Vale desde o primeiro dólar se o empregador for registrado como empregador de WHM. Sem TFN informado, o desconto é de 45%."
+  },
+  "medicare_levy_pct": {
+   "label": "Medicare levy",
+   "value": 2,
+   "unit": "%",
+   "source_id": "ato-resident",
+   "retrieved_at": "2026-12-17",
+   "confidence": "high",
+   "ttl_days": 365
+  },
+  "super_pct": {
+   "label": "Super guarantee",
+   "value": 12,
+   "unit": "%",
+   "source_id": "ato-super",
+   "retrieved_at": "2026-12-17",
+   "confidence": "high",
+   "ttl_days": 365
+  },
+  "horas_integral_semana": {
+   "label": "Horas da semana em tempo integral (salário mínimo)",
+   "value": 38,
+   "unit": "horas",
+   "source_id": "fwc-awr",
+   "retrieved_at": "2026-12-17",
+   "confidence": "high",
+   "ttl_days": 365
+  },
+  "salario_minimo_hora": {
+   "label": "Salário mínimo nacional",
+   "value": 26.44,
+   "unit": "AUD/hora",
+   "source_id": "fwc-awr",
+   "retrieved_at": "2026-12-17",
+   "confidence": "high",
+   "ttl_days": 200
+  }
+ }
+}

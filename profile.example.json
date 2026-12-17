@@ -1,0 +1,14 @@
+{
+  "_aviso": "MODELO sem dados reais. Seu perfil fica só no navegador (localStorage) ou num profile.json local, que está no .gitignore.",
+  "version": 1,
+  "pessoal": { "idade": 26, "nacionalidades": ["BR"], "estado_civil": "solteiro", "dependentes": 0, "parceiro_au": false, "wh_usado": false, "naati_ccl": false, "saude": "", "animais": { "tem": false, "descricao": "" } },
+  "formacao": { "nivel": "superior", "anos_superior": null, "curso": "Exemplo: análise e desenvolvimento de sistemas", "conclusao": "", "experiencia_anos": 2, "experiencia_au_anos": 0, "estudou_australia": false, "skills_assessment": "nao", "area": "TI" },
+  "idiomas": { "ingles": "B2", "ingles_teste": "nenhum", "certificados": "" },
+  "objetivo": { "rota": "decidindo", "chegada": "2027-09-01", "aceita": "qualquer trabalho no começo", "trabalho_inicial": "qualquer", "oferta_emprego": false, "salario_desejado": null },
+  "financeiro": { "reserva_brl": 8000, "aporte_brl": 2000, "crescimento_pct": 5, "renda_brl": null, "dividas_brl": null, "ajuda_familia": "", "risco": "medio", "inflacao_pct": 4, "buffer_pct": 10 },
+  "estilo": { "tamanho": "grande", "comunidade_br": true, "transporte": "transporte", "remoto": false },
+  "moradia": { "tipo": "quarto", "orcamento_aud_semana": 300 },
+  "documentos": { "passaporte_validade": "", "antecedentes": false, "traducao": false, "cnh": true },
+  "prioridades": { "custo": 7, "emprego": 8, "internacional": 4, "universidade": 3, "clima": 5, "seguranca": 5, "aeroporto": 4 },
+  "projeto": { "horas_dia": 1, "primeiro": "simulador" }
+}

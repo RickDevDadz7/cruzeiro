@@ -1,0 +1,18 @@
+{
+ "schema": "consulates/1",
+ "posts": [
+  {
+   "type": "Embaixada",
+   "city": "Brasília",
+   "notes": "Representação da Austrália no Brasil"
+  }
+ ],
+ "appointment": {
+  "value": "Os vistos australianos são pedidos online pelo ImmiAccount; não há entrevista no consulado na maioria dos casos. Biometria e exames médicos só se forem pedidos.",
+  "source_id": "immiaccount",
+  "retrieved_at": "2026-12-17",
+  "confidence": "medium",
+  "verify_before_use": true,
+  "unit": ""
+ }
+}

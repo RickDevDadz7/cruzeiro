@@ -1,0 +1,103 @@
+{
+ "schema": "checklists/1",
+ "notes": "Itens com fonte mostram o link; itens sem fonte são passos práticos gerais.",
+ "lists": {
+  "documentos": {
+   "title": "Documentos (Brasil)",
+   "items": [
+    {
+     "id": "passaporte",
+     "text": "Passaporte válido para todo o período"
+    },
+    {
+     "id": "ingles",
+     "text": "Teste de inglês aceito pelo visto (IELTS, PTE, TOEFL iBT…)"
+    },
+    {
+     "id": "antecedentes",
+     "text": "Antecedentes criminais da Polícia Federal, se pedido"
+    },
+    {
+     "id": "diplomas",
+     "text": "Diplomas e históricos (com tradução para inglês)"
+    },
+    {
+     "id": "extratos",
+     "text": "Extratos bancários que mostrem o dinheiro exigido"
+    },
+    {
+     "id": "immiaccount",
+     "text": "Criar conta no ImmiAccount",
+     "source_id": "immiaccount"
+    }
+   ]
+  },
+  "chegada": {
+   "title": "Primeiras 2 semanas na Austrália",
+   "items": [
+    {
+     "id": "tfn",
+     "text": "Pedir o TFN (número do imposto) para não ter 45% de desconto no salário",
+     "source_id": "ato-whm"
+    },
+    {
+     "id": "banco",
+     "text": "Abrir conta em banco australiano"
+    },
+    {
+     "id": "chip",
+     "text": "Chip de celular australiano"
+    },
+    {
+     "id": "super",
+     "text": "Escolher um fundo de superannuation (o patrão deposita 12%)",
+     "source_id": "ato-super"
+    },
+    {
+     "id": "seguro",
+     "text": "Seguro-saúde ativo (brasileiro não tem Medicare)",
+     "source_id": "sa-rhca"
+    },
+    {
+     "id": "mes",
+     "text": "Pedir o Medicare Entitlement Statement para ficar isento do Medicare levy",
+     "source_id": "sa-mes"
+    },
+    {
+     "id": "moradia",
+     "text": "Conferir o bond: o máximo em NSW é 4 semanas de aluguel e ele vai para o órgão do governo, não para o bolso do dono",
+     "source_id": "nsw-bond"
+    }
+   ]
+  },
+  "trabalho": {
+   "title": "Trabalho",
+   "items": [
+    {
+     "id": "minimo",
+     "text": "Saber o salário mínimo (AUD 26,44/h) e o do seu \"award\"",
+     "source_id": "fwc-awr"
+    },
+    {
+     "id": "payslip",
+     "text": "Guardar os holerites (payslips) e conferir o super depositado"
+    },
+    {
+     "id": "88dias",
+     "text": "Work and Holiday: guardar provas dos dias de \"specified work\" para o 2º ano",
+     "source_id": "immi-462-specified"
+    }
+   ]
+  },
+  "animais": {
+   "title": "Animais",
+   "items": [
+    {
+     "id": "regras",
+     "text": "Conferir as regras de importação (Department of Agriculture): processo longo, com quarentena"
+    }
+   ],
+   "incomplete": true
+  }
+ }
+}
